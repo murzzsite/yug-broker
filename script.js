@@ -144,10 +144,10 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
     };
     const KINDS = { new: 'Новостройка', resale: 'Вторичное жильё', resort: 'Курортная или элитная', biz: 'Коммерческая или промышленная' };
     const GIFTS = {
-      new: 'Подарок: один платёж по ипотеке за наш счёт.',
-      resale: 'Подарок: коммунальные платежи за 1 месяц и клининг.',
-      resort: 'Подарок: путёвка за границу, ОАЭ или Алтай.',
-      biz: 'Подарок и условия обсудим индивидуально.'
+      new: 'Специальное предложение: оплата ипотечного платежа.',
+      resale: 'Специальное предложение: оплата коммунальных услуг совместно с клинингом.',
+      resort: 'Подарок: путешествие в Дубай при покупке в ЖК «Николай Первый».',
+      biz: 'Условия и подарок определяются индивидуально на старте сделки.'
     };
     const render = () => {
       const fd = new FormData(form), kind = fd.get('kind');
@@ -158,10 +158,10 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
         lines.push(['Подбор и ведение сделки', 0, 'free']);
         lines.push(['Одобрение ипотеки', 0, 'free']);
       } else if (kind === 'resale') {
-        lines.push(['Подбор и ведение сделки', null, 'обсудим на старте']);
+        lines.push(['Подбор и ведение сделки', null, 'стоимость обсуждается индивидуально']);
         lines.push(['Одобрение ипотеки', 5000]);
       } else {
-        lines.push(['Подбор и ведение сделки', null, 'по запросу']);
+        lines.push(['Подбор и ведение сделки', null, 'стоимость обсуждается индивидуально']);
       }
       if (legal) lines.push(['Юридическое сопровождение', 20000]);
       if (repair) lines.push([`Ремонт, ${area} м² от 12 000 ₽`, 12000 * area, 'от']);
@@ -219,20 +219,30 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
 
   // ---- form ----
   const form = $('#leadForm');
+  const consentBox = $('#consent'), leadBtn = $('#leadBtn');
+  const syncBtn = () => { if (leadBtn && consentBox) leadBtn.disabled = !consentBox.checked; };
+  consentBox && consentBox.addEventListener('change', syncBtn); syncBtn();
+  $$('.choice__b').forEach(b => b.addEventListener('click', () => {
+    $$('.choice__b').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    const tg = b.dataset.p === 'tg';
+    $('#tgPanel').hidden = !tg; form.hidden = tg;
+  }));
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]'), orig = btn.textContent, msg = $('#formMsg');
     const payload = {}; new FormData(form).forEach((v, k) => { payload[k] = v; });
     if (payload._gotcha) return;
-    if (!payload.name || !payload.phone) { msg.textContent = 'Укажите имя и телефон или Telegram.'; return; }
-    payload.comment = ['Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
+    if (!payload.name || !payload.phone) { msg.textContent = 'Укажите имя и телефон.'; return; }
+    if (!payload.consent) { msg.textContent = 'Поставьте галочку согласия на обработку персональных данных.'; return; }
+    payload.consentAt = new Date().toISOString();
+    payload.comment = ['Согласие на обработку ПД: да, ' + payload.consentAt, 'Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
     btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset();
+      msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset(); syncBtn();
       const cf = $('#calcField'); if (cf) cf.value = calcSummary;
     } catch (err) { console.error(err); msg.textContent = 'Не получилось отправить. Попробуйте ещё раз.'; }
-    finally { btn.textContent = orig; btn.disabled = false; }
+    finally { btn.textContent = orig; syncBtn(); }
   });
 })();

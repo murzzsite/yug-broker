@@ -279,3 +279,27 @@ legend{font:600 clamp(1.1rem,1.6vw,1.5rem) var(--head);letter-spacing:-.03em;mar
 }
 #sum[data-from="1"]::before{content:"от ";font-size:.5em;letter-spacing:0}
 @media (max-width:560px){.logo span{font-size:13px;white-space:nowrap}.btn--sm{padding:10px 14px;font-size:13px;white-space:nowrap}.bar{gap:10px}}
+
+/* Море Доверия: правки клиента */
+.bar__tel{font:500 15px var(--body);text-decoration:none;white-space:nowrap;margin-left:8px}
+.bar__tel:hover{color:var(--signal)}
+@media (max-width:1100px){.bar__tel{display:none}}
+.one{margin-top:clamp(36px,6vw,80px);padding:clamp(24px,3vw,40px);background:var(--sea);display:grid;gap:14px}
+.one__lead{font:600 clamp(1.3rem,2.4vw,2.2rem)/1.15 var(--head);letter-spacing:-.03em;max-width:26em}
+.one__list{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.one__list li{padding:8px 16px;background:var(--paper);font-size:16px}
+.one__note{color:var(--ink2);max-width:40em}
+.gifts__note{margin-top:28px;font-size:15px;color:var(--ink2);max-width:46em}
+.choice{display:flex;gap:0;margin-bottom:24px;border:3px solid var(--ink)}
+.choice__b{flex:1;padding:14px 12px;background:transparent;border:0;font:500 16px var(--body);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.choice__b.on{background:var(--ink);color:#fff}
+.choice__b:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.tgpanel{display:grid;gap:18px;margin-bottom:8px}
+.tgpanel[hidden],.form[hidden]{display:none}
+.form label.consent{flex-direction:row;align-items:flex-start;gap:12px;font-size:15px;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--signal)}
+.consent a,.form__legal a{color:var(--ink);text-underline-offset:3px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{background:var(--signal)}
+.foot__contacts{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot__note{margin-top:14px;font-size:14px;color:var(--ink2);max-width:52em}
