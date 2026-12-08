@@ -1,0 +1,39 @@
+{
+  "siteName": "Море Доверия",
+  "siteUrl": "https://more-doveria.ru",
+  "lang": "ru",
+  "repo": "murzzsite/yug-broker",
+  "ref": "TPQVARJKLZ",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Море Доверия",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Море Доверия",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте заявку: разберём вашу ситуацию и подскажем следующий шаг.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#lead",
+  "disclaimer": "Статья носит информационный характер и не является офертой. Условия сделки и стоимость фиксируются в договоре.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html"
+  ],
+  "indexNowKey": "eb094f33bb7088ce5f40b0db597f8b1c",
+  "previewSecret": "1a2d1593bcbce6eb",
+  "theme": {
+    "accent": "var(--signal)",
+    "accent-soft": "var(--sea)",
+    "bg": "var(--ground)",
+    "surface": "var(--paper)",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--ink2)"
+  }
+}
