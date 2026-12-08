@@ -19,7 +19,7 @@
   "ctaUrl": "/#lead",
   "disclaimer": "Статья носит информационный характер и не является офертой. Условия сделки и стоимость фиксируются в договоре.",
   "telegramNotify": true,
-  "cadenceDays": 7,
+  "cadenceDays": 3,
   "homeLatest": 3,
   "staticPages": [
     "/",
