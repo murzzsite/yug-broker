@@ -227,6 +227,22 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
     const tg = b.dataset.p === 'tg';
     $('#tgPanel').hidden = !tg; form.hidden = tg;
   }));
+  // новогодние акции: пометка в заявке и листание
+  const promoField = $('#promoField'), promoPick = $('#promoPick');
+  const setPromo = name => {
+    if (!promoField) return;
+    promoField.value = name; promoPick.hidden = !name; $('b', promoPick).textContent = name;
+  };
+  $$('.promo__ask').forEach(a => a.addEventListener('click', () => {
+    const tab = $('.choice__b[data-p="form"]'); if (tab) tab.click();
+    setPromo(a.dataset.promo);
+  }));
+  promoPick && $('button', promoPick).addEventListener('click', () => setPromo(''));
+  const track = $('#promoTrack');
+  track && $$('.promo__arrow').forEach(b => b.addEventListener('click', () => {
+    const card = track.firstElementChild;
+    track.scrollBy({ left: b.dataset.dir * (card.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
+  }));
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]'), orig = btn.textContent, msg = $('#formMsg');
@@ -235,12 +251,12 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
     if (!payload.name || !payload.phone) { msg.textContent = 'Укажите имя и телефон.'; return; }
     if (!payload.consent) { msg.textContent = 'Поставьте галочку согласия на обработку персональных данных.'; return; }
     payload.consentAt = new Date().toISOString();
-    payload.comment = ['Согласие на обработку ПД: да, ' + payload.consentAt, 'Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
+    payload.comment = ['Согласие на обработку ПД: да, ' + payload.consentAt, payload.promo ? 'Акция: ' + payload.promo : '', 'Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
     btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset(); syncBtn();
+      msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset(); setPromo(''); syncBtn();
       const cf = $('#calcField'); if (cf) cf.value = calcSummary;
     } catch (err) { console.error(err); msg.textContent = 'Не получилось отправить. Попробуйте ещё раз.'; }
     finally { btn.textContent = orig; syncBtn(); }

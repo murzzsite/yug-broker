@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Geologica:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <link rel="stylesheet" href="blog/blog.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
@@ -30,7 +30,7 @@
     <span>Море Доверия</span>
   </a>
   <nav class="bar__nav" aria-label="Разделы">
-    <a href="#where">Города</a><a href="#process">Этапы</a><a href="#gifts">Подарки</a><a href="#price">Смета</a><a href="#faq">Вопросы</a>
+    <a href="#akcii">Акции</a><a href="#where">Города</a><a href="#process">Этапы</a><a href="#gifts">Подарки</a><a href="#price">Смета</a><a href="#faq">Вопросы</a>
   <a href="blog/">Блог</a><!-- BLOGNAV:START --><!-- BLOGNAV:END --></nav>
   <a class="bar__tel" href="tel:+79184613493">+7 (918) 461-34-93</a>
   <a class="btn btn--sm" href="#lead">Подобрать объект</a>
@@ -48,6 +48,7 @@
     <div class="hero__act">
       <a class="btn mag" href="#lead">Подобрать объект</a>
       <a class="link" href="#price">Смотреть смету сделки</a>
+      <a class="link" href="#akcii">Новогодние акции</a>
     </div>
     <dl class="hero__facts">
       <div><dt>Подбор и сопровождение новостройки у застройщиков-партнёров</dt><dd>0 ₽</dd></div>
@@ -60,6 +61,64 @@
     </div>
     <figcaption class="live"><i class="live__dot" aria-hidden="true"></i><span>Онлайн-показ: Геленджикская бухта</span></figcaption>
   </figure>
+</section>
+
+<!-- PROMO: новогодние акции (картинки клиента 11.12) -->
+<section class="sec promo" id="akcii">
+  <div class="promo__head">
+    <div>
+      <h2>Новогодние акции</h2>
+      <p class="promo__note">Условия уточняйте у агента.</p>
+    </div>
+    <div class="promo__nav">
+      <button type="button" class="promo__arrow" data-dir="-1" aria-label="Предыдущие акции">&larr;</button>
+      <button type="button" class="promo__arrow" data-dir="1" aria-label="Следующие акции">&rarr;</button>
+    </div>
+  </div>
+  <ul class="promo__track" id="promoTrack">
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/vse.webp" target="_blank" rel="noopener" aria-label="Все новогодние акции: открыть картинку крупнее">
+        <img src="assets/promo/vse-600.webp" srcset="assets/promo/vse-600.webp 600w, assets/promo/vse.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="Все акции от Моря Доверия: сертификат 50 000 ₽ на ремонт; при покупке гостиничного комплекса отпуск в Дубае; перелёт и проживание за наш счёт; каждые 10-е сутки в подарок; первые 2 платежа ипотеки" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Все новогодние акции" aria-label="Узнать условия: Все новогодние акции">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/remont.webp" target="_blank" rel="noopener" aria-label="Сертификат 50 000 ₽ на ремонт: открыть картинку крупнее">
+        <img src="assets/promo/remont-600.webp" srcset="assets/promo/remont-600.webp 600w, assets/promo/remont.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="Сертификат 50 000 ₽, скидка на все виды ремонтных работ: ремонт под ключ, квартиры, дома, коммерческие помещения, гарантия качества" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Сертификат 50 000 ₽ на ремонт" aria-label="Узнать условия: Сертификат 50 000 ₽ на ремонт">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/ipoteka.webp" target="_blank" rel="noopener" aria-label="Первые 2 платежа ипотеки: открыть картинку крупнее">
+        <img src="assets/promo/ipoteka-600.webp" srcset="assets/promo/ipoteka-600.webp 600w, assets/promo/ipoteka.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="При покупке квартиры в новостройке по семейной ипотеке первые 2 платежа ипотеки от «Море Доверия»" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Первые 2 платежа ипотеки" aria-label="Узнать условия: Первые 2 платежа ипотеки">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/dubai.webp" target="_blank" rel="noopener" aria-label="Отпуск в Дубае: открыть картинку крупнее">
+        <img src="assets/promo/dubai-600.webp" srcset="assets/promo/dubai-600.webp 600w, assets/promo/dubai.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="При покупке гостиничного комплекса отпуск в Дубае, премиальный бонус от «Море Доверия»" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Отпуск в Дубае" aria-label="Узнать условия: Отпуск в Дубае">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/perelet.webp" target="_blank" rel="noopener" aria-label="Перелёт и проживание за наш счёт: открыть картинку крупнее">
+        <img src="assets/promo/perelet-600.webp" srcset="assets/promo/perelet-600.webp 600w, assets/promo/perelet.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="Перелёт и проживание за наш счёт, комфортный бонус при покупке вместе с «Море Доверия»" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Перелёт и проживание за наш счёт" aria-label="Узнать условия: Перелёт и проживание за наш счёт">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/sutki.webp" target="_blank" rel="noopener" aria-label="Каждые 10-е сутки в подарок: открыть картинку крупнее">
+        <img src="assets/promo/sutki-600.webp" srcset="assets/promo/sutki-600.webp 600w, assets/promo/sutki.webp 1024w" sizes="(max-width:560px) 82vw, 380px" width="1024" height="1280" alt="При бронировании напрямую наших квартир по доверительному управлению каждые 10-е сутки в подарок" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Каждые 10-е сутки в подарок" aria-label="Узнать условия: Каждые 10-е сутки в подарок">Узнать условия</a>
+    </li>
+    <li class="promo__card">
+      <a class="promo__pic" href="assets/promo/predlozhenie.webp" target="_blank" rel="noopener" aria-label="Выгодное предложение: открыть картинку крупнее">
+        <img src="assets/promo/predlozhenie-600.webp" srcset="assets/promo/predlozhenie-600.webp 600w, assets/promo/predlozhenie.webp 1169w" sizes="(max-width:560px) 82vw, 380px" width="1169" height="1280" alt="Не упустите выгодное предложение: количество акций ограничено, специалисты расскажут все условия" loading="lazy" decoding="async">
+      </a>
+      <a class="btn btn--block promo__ask" href="#lead" data-promo="Выгодное предложение" aria-label="Узнать условия: Выгодное предложение">Узнать условия</a>
+    </li>
+  </ul>
 </section>
 
 <!-- WHERE: elevation profile -->
@@ -253,6 +312,8 @@
     <form class="form" id="leadForm" novalidate>
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <input type="hidden" name="calc" id="calcField">
+      <input type="hidden" name="promo" id="promoField">
+      <p class="promo-pick" id="promoPick" hidden><span>Акция: <b></b></span><button type="button">Убрать</button></p>
       <label>Имя<input name="name" autocomplete="name" required></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
       <div class="form__2">
@@ -278,7 +339,7 @@
   <p class="credits">Фотографии: <a href="https://commons.wikimedia.org/w/index.php?curid=141899728">«Вид на Геленджикскую бухту»</a>, Anna Novikova, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=165420589">«Sochi 2009 01»</a>, Perituss, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=181468754">«Guyguqey, Anapa»</a>, Artemii1000, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, через Wikimedia Commons.</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 <!-- Yandex.Metrika counter --><script src="/metrika.js" defer></script><!-- /Yandex.Metrika counter -->
 <script type="module" src="scene3d.js"></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"yug-broker",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
