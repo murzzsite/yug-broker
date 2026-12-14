@@ -1,7 +1,15 @@
 {
   "site": "https://more-doveria.ru",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "awaiting": [
+    {
+      "slug": "kvartira-na-yuge-pod-sdachu",
+      "path": "articles/kvartira-u-morya-pod-sdachu.md",
+      "title": "Квартира на юге под сдачу: что проверить до покупки",
+      "description": "Что проверить при покупке квартиры на юге под сдачу: город, сезон, формат объекта, расходы, документы и управление, если вы живёте в другом регионе.",
+      "reading_time": "3 мин чтения",
+      "preview_url": "https://more-doveria.ru/blog/preview/72994760202f/kvartira-na-yuge-pod-sdachu/"
+    },
     {
       "slug": "novostroyka-na-yuge-distancionno",
       "path": "articles/novostroyka-na-yuge-distancionno.md",
