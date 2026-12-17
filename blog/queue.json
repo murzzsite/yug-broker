@@ -1,13 +1,8 @@
 {
   "site": "https://more-doveria.ru",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "novostroyka-na-yuge-distancionno",
-      "title": "Как купить новостройку на юге дистанционно: этапы и проверки",
-      "date": "2026-12-17"
-    },
     {
       "slug": "rashody-pri-pokupke-nedvizhimosti-na-yuge",
       "title": "Расходы при покупке квартиры на юге: что заложить в бюджет",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "novostroyka-na-yuge-distancionno",
+      "title": "Как купить новостройку на юге дистанционно: этапы и проверки",
+      "url": "https://more-doveria.ru/blog/novostroyka-na-yuge-distancionno/",
+      "date": "2026-12-17"
+    },
     {
       "slug": "kvartira-na-yuge-pod-sdachu",
       "title": "Квартира на юге под сдачу: что проверить до покупки",
