@@ -23,8 +23,7 @@
   "homeLatest": 3,
   "staticPages": [
     "/",
-    "/privacy.html",
-    "/kak-zakazat.html"
+    "/privacy.html"
   ],
   "indexNowKey": "eb094f33bb7088ce5f40b0db597f8b1c",
   "previewSecret": "1a2d1593bcbce6eb",
