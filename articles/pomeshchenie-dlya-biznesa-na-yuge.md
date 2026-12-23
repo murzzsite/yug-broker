@@ -3,7 +3,7 @@ title: "Коммерческая недвижимость на юге: что у
 description: "Как подготовить требования к помещению и проверить пригодность вариантов для бизнеса."
 slug: "pomeshchenie-dlya-biznesa-na-yuge"
 category: "Бизнес"
-status: draft
+status: approved
 notified: true
 ---
 
