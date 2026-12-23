@@ -98,5 +98,6 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:3
 </main>
 <footer class="foot">Агентство недвижимости «Море Доверия» · <a href="tel:+79184613493">+7 (918) 461-34-93</a> · Telegram: <a href="https://t.me/MoreDoveriabot">@MoreDoveriabot</a><br>Страница для команды агентства, в поиске не показывается.</footer>
 <script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.tx').innerText.trim();function ok(){var o=b.textContent;b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb();function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}});</script>
-<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"yug-broker",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+
+<script src="analytics-consent.js" defer data-hit></script>
 </body></html>
