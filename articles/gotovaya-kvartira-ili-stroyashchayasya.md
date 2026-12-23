@@ -5,6 +5,7 @@ slug: "gotovaya-kvartira-ili-stroyashchayasya"
 category: "Выбор"
 status: approved
 notified: true
+date: 2026-12-29
 ---
 
 ## Когда нужны ключи

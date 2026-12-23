@@ -5,6 +5,7 @@ slug: "gorod-dlya-pereezda-na-yug"
 category: "Покупка"
 status: approved
 notified: true
+date: 2026-12-26
 ---
 
 ## От задачи к городу

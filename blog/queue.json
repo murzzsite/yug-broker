@@ -1,42 +1,31 @@
 {
   "site": "https://more-doveria.ru",
   "updated": "2026-12-23",
-  "awaiting": [
-    {
-      "slug": "chto-proverit-na-videopokaze",
-      "path": "articles/chto-proverit-na-videopokaze.md",
-      "title": "Видеопоказ квартиры: 8 вопросов, которые стоит задать агенту",
-      "description": "Что попросить показать на онлайн-просмотре, чтобы сравнить квартиры осознанно.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://more-doveria.ru/blog/preview/986b00d057d6/chto-proverit-na-videopokaze/"
-    },
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "gorod-dlya-pereezda-na-yug",
-      "path": "articles/gorod-dlya-pereezda-na-yug.md",
       "title": "Как выбрать город на юге для постоянной жизни",
-      "description": "Сравните транспорт, ежедневную инфраструктуру, сроки и бюджет при выборе города на юге.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://more-doveria.ru/blog/preview/e9a788b8bcae/gorod-dlya-pereezda-na-yug/"
+      "date": "2026-12-26"
     },
     {
       "slug": "gotovaya-kvartira-ili-stroyashchayasya",
-      "path": "articles/gotovaya-kvartira-ili-stroyashchayasya.md",
       "title": "Готовая квартира или строящаяся новостройка на юге",
-      "description": "Какие различия между готовым жильём и строящейся новостройкой важно учесть перед покупкой.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://more-doveria.ru/blog/preview/c634da1a4c47/gotovaya-kvartira-ili-stroyashchayasya/"
+      "date": "2026-12-29"
     },
     {
       "slug": "pomeshchenie-dlya-biznesa-na-yuge",
-      "path": "articles/pomeshchenie-dlya-biznesa-na-yuge.md",
       "title": "Коммерческая недвижимость на юге: что уточнить для конкретного бизнеса",
-      "description": "Как подготовить требования к помещению и проверить пригодность вариантов для бизнеса.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://more-doveria.ru/blog/preview/a18a74e8d9be/pomeshchenie-dlya-biznesa-na-yuge/"
+      "date": "2027-01-01"
     }
   ],
-  "scheduled": [],
   "published": [
+    {
+      "slug": "chto-proverit-na-videopokaze",
+      "title": "Видеопоказ квартиры: 8 вопросов, которые стоит задать агенту",
+      "url": "https://more-doveria.ru/blog/chto-proverit-na-videopokaze/",
+      "date": "2026-12-23"
+    },
     {
       "slug": "rashody-pri-pokupke-nedvizhimosti-na-yuge",
       "title": "Расходы при покупке квартиры на юге: что заложить в бюджет",

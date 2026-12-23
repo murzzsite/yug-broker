@@ -5,6 +5,7 @@ slug: "pomeshchenie-dlya-biznesa-na-yuge"
 category: "Бизнес"
 status: approved
 notified: true
+date: 2027-01-01
 ---
 
 ## Сначала формат работы
