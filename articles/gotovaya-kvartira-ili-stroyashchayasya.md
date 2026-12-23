@@ -3,7 +3,7 @@ title: "Готовая квартира или строящаяся новост
 description: "Какие различия между готовым жильём и строящейся новостройкой важно учесть перед покупкой."
 slug: "gotovaya-kvartira-ili-stroyashchayasya"
 category: "Выбор"
-status: draft
+status: approved
 notified: true
 ---
 
