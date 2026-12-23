@@ -3,7 +3,7 @@ title: "Как выбрать город на юге для постоянной
 description: "Сравните транспорт, ежедневную инфраструктуру, сроки и бюджет при выборе города на юге."
 slug: "gorod-dlya-pereezda-na-yug"
 category: "Покупка"
-status: draft
+status: approved
 notified: true
 ---
 
