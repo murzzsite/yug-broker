@@ -4,6 +4,7 @@ description: "Сравните транспорт, ежедневную инфр
 slug: "gorod-dlya-pereezda-na-yug"
 category: "Покупка"
 status: draft
+notified: true
 ---
 
 ## От задачи к городу

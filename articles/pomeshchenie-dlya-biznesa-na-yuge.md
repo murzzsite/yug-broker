@@ -4,6 +4,7 @@ description: "Как подготовить требования к помеще
 slug: "pomeshchenie-dlya-biznesa-na-yuge"
 category: "Бизнес"
 status: draft
+notified: true
 ---
 
 ## Сначала формат работы

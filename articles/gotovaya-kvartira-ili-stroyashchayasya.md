@@ -4,6 +4,7 @@ description: "Какие различия между готовым жильём
 slug: "gotovaya-kvartira-ili-stroyashchayasya"
 category: "Выбор"
 status: draft
+notified: true
 ---
 
 ## Когда нужны ключи
