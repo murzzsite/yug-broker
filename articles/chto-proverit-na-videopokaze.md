@@ -3,7 +3,7 @@ title: "Видеопоказ квартиры: 8 вопросов, которы�
 description: "Что попросить показать на онлайн-просмотре, чтобы сравнить квартиры осознанно."
 slug: "chto-proverit-na-videopokaze"
 category: "Покупка"
-status: draft
+status: approved
 notified: true
 ---
 
