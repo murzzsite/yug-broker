@@ -1,13 +1,8 @@
 {
   "site": "https://more-doveria.ru",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "gorod-dlya-pereezda-na-yug",
-      "title": "Как выбрать город на юге для постоянной жизни",
-      "date": "2026-12-26"
-    },
     {
       "slug": "gotovaya-kvartira-ili-stroyashchayasya",
       "title": "Готовая квартира или строящаяся новостройка на юге",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "gorod-dlya-pereezda-na-yug",
+      "title": "Как выбрать город на юге для постоянной жизни",
+      "url": "https://more-doveria.ru/blog/gorod-dlya-pereezda-na-yug/",
+      "date": "2026-12-26"
+    },
     {
       "slug": "chto-proverit-na-videopokaze",
       "title": "Видеопоказ квартиры: 8 вопросов, которые стоит задать агенту",
