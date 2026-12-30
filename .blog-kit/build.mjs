@@ -139,7 +139,45 @@ function loadChrome() {
 loadChrome();
 const theme = CFG.theme || {};
 
+// Use each published article’s cover unless the author supplied a separate image.
+const LINK_COVERS = {
+  "/blog/": [
+    "share-7e1c09a7d3ea.png",
+    "Как выбрать недвижимость на юге"
+  ],
+  "/blog/gotovaya-kvartira-ili-stroyashchayasya/": [
+    "share-86daf2a727ad.png",
+    "Готовая квартира или строящаяся новостройка на юге"
+  ],
+  "/blog/gorod-dlya-pereezda-na-yug/": [
+    "share-06886b1f3696.png",
+    "Как выбрать город на юге для постоянной жизни"
+  ],
+  "/blog/chto-proverit-na-videopokaze/": [
+    "share-d062fd0b7793.png",
+    "8 вопросов агенту на видеопоказе квартиры"
+  ],
+  "/blog/rashody-pri-pokupke-nedvizhimosti-na-yuge/": [
+    "share-bbb84e5646cd.png",
+    "Что заложить в бюджет на покупку квартиры на юге"
+  ],
+  "/blog/novostroyka-na-yuge-distancionno/": [
+    "share-562357fc63eb.png",
+    "Как выбрать новостройку на юге дистанционно"
+  ],
+  "/blog/kvartira-na-yuge-pod-sdachu/": [
+    "share-afb33d94c246.png",
+    "Что проверить перед покупкой квартиры для сдачи"
+  ],
+  "/blog/pomeshchenie-dlya-biznesa-na-yuge/": [
+    "share-698beb5a8303.png",
+    "Как подобрать помещение под конкретный бизнес"
+  ]
+};
 function page({ title, description, canonical, robots, ogImage, ogType = 'website', body, jsonld = [], bodyClass = '' }) {
+  const previewOnly = (robots || "").includes("noindex");
+  const cover = !ogImage && !previewOnly && canonical && canonical.startsWith(SITE + "/blog/")
+    ? (LINK_COVERS[canonical.slice(SITE.length)] || LINK_COVERS["/blog/"]) : null;
   return `<!DOCTYPE html>
 <html lang="${CFG.lang || 'ru'}">
 <head>
@@ -154,7 +192,10 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
