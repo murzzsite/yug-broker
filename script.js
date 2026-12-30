@@ -1,4 +1,27 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/TPQVARJKLZ';
+
+// Add the label of the published link, never raw visitor parameters.
+function withChecklistSource(lead) {
+  if (typeof URLSearchParams !== 'function') return lead;
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return lead;
+  const labels = new Map([
+    ["max_1/channel", "MAX · КРАСНОДАР и край"],
+    ["max_2/channel", "MAX · BFM Кубань · Бизнес ФМ Краснодар"],
+    ["max_3/channel", "MAX · Елена Разумнова. Переезд на Юг"],
+    ["max_4/channel", "MAX · Недвижимость · новости и обзоры"],
+    ["max_5/channel", "MAX · Про Недвижимость"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  return channel ? { ...lead, 'Метка источника': channel } : lead;
+}
 window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches };
 (() => {
   const root = document.documentElement;
@@ -254,7 +277,7 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
     payload.comment = ['Согласие на обработку ПД: да, ' + payload.consentAt, payload.promo ? 'Акция: ' + payload.promo : '', 'Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
     btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset(); setPromo(''); syncBtn();
       const cf = $('#calcField'); if (cf) cf.value = calcSummary;
