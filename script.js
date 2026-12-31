@@ -243,7 +243,7 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
   // ---- form ----
   const form = $('#leadForm');
   const consentBox = $('#consent'), leadBtn = $('#leadBtn');
-  const syncBtn = () => { if (leadBtn && consentBox) leadBtn.disabled = !consentBox.checked; };
+  const syncBtn = () => { if (leadBtn && consentBox) leadBtn.disabled = leadBtn.dataset.sending === "1" || !consentBox.checked; };
   consentBox && consentBox.addEventListener('change', syncBtn); syncBtn();
   $$('.choice__b').forEach(b => b.addEventListener('click', () => {
     $$('.choice__b').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
@@ -266,22 +266,86 @@ window.YUG = { p: 0, reduce: matchMedia('(prefers-reduced-motion: reduce)').matc
     const card = track.firstElementChild;
     track.scrollBy({ left: b.dataset.dir * (card.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
   }));
-  form && form.addEventListener('submit', async e => {
+  let leadPending = false;
+  const leadFeedback = document.getElementById('formMsg');
+  function showLeadStatus(message, field, fallback) {
+    if (!leadFeedback) return;
+    leadFeedback.hidden = !message;
+    leadFeedback.textContent = message;
+    if (fallback) {
+      const link = document.createElement('a');
+      link.href = fallback.href;
+      link.textContent = fallback.label;
+      link.style.cssText = 'display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:3px';
+      if (link.protocol === 'https:') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      leadFeedback.append(document.createElement('br'), link);
+    }
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  form?.addEventListener('input', e => {
+    e.target.removeAttribute('aria-invalid');
+    if (!leadPending) showLeadStatus('');
+  });
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]'), orig = btn.textContent, msg = $('#formMsg');
-    const payload = {}; new FormData(form).forEach((v, k) => { payload[k] = v; });
+    if (leadPending) return;
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn;
+    const orig = label.textContent;
+    const payload = Object.fromEntries(new FormData(form));
     if (payload._gotcha) return;
-    if (!payload.name || !payload.phone) { msg.textContent = 'Укажите имя и телефон.'; return; }
-    if (!payload.consent) { msg.textContent = 'Поставьте галочку согласия на обработку персональных данных.'; return; }
+    const fields = form.elements;
+    const contact = (payload.phone || '').trim();
+    const digits = contact.replace(/\D/g, '');
+    const validPhone = /^[+\d][\d ()-]*$/.test(contact) && digits.length === 11;
+    payload.name = (payload.name || '').trim();
+    if (!payload.name) return showLeadStatus('Укажите, как к вам обращаться.', fields.namedItem('name'));
+    if (!validPhone) return showLeadStatus('Укажите номер телефона полностью.', fields.namedItem('phone'));
+    payload.phone = contact;
+    if (!fields.namedItem('consent').checked) {
+      return showLeadStatus('Для отправки заявки отметьте согласие на обработку персональных данных.', fields.namedItem('consent'));
+    }
     payload.consentAt = new Date().toISOString();
     payload.comment = ['Согласие на обработку ПД: да, ' + payload.consentAt, payload.promo ? 'Акция: ' + payload.promo : '', 'Цель: ' + payload.goal, 'Город: ' + payload.city, payload.wish ? 'Пожелания: ' + payload.wish : '', payload.calc || ''].filter(Boolean).join(' | ');
-    btn.disabled = true; btn.textContent = 'Отправляем...'; msg.textContent = '';
+    leadPending = true;
+    btn.dataset.sending = '1';
+    btn.disabled = true;
+    label.textContent = 'Отправляем…';
+    showLeadStatus('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      msg.textContent = 'Заявка отправлена. Мы вернёмся с подборкой.'; form.reset(); setPromo(''); syncBtn();
-      const cf = $('#calcField'); if (cf) cf.value = calcSummary;
-    } catch (err) { console.error(err); msg.textContent = 'Не получилось отправить. Попробуйте ещё раз.'; }
-    finally { btn.textContent = orig; syncBtn(); }
+
+      const response = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify(withChecklistSource(payload)),
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+    } catch (error) {
+      const message = error.name === 'AbortError'
+        ? 'Сервер не подтвердил получение заявки. Введённые данные остались в форме.'
+        : 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз.';
+      showLeadStatus(message, null, { href: 'tel:+79184613493', label: 'Позвонить +7 918 461-34-93' });
+      return;
+    } finally {
+      clearTimeout(timeout);
+      leadPending = false;
+      label.textContent = orig;
+      delete btn.dataset.sending;
+      syncBtn();
+    }
+    form.reset();
+    setPromo('');
+    syncBtn();
+    const cf = $('#calcField'); if (cf) cf.value = calcSummary;
+    showLeadStatus('Заявка отправлена. Мы вернёмся с подборкой.');
   });
 })();
