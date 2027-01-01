@@ -1,15 +1,15 @@
 {
   "site": "https://more-doveria.ru",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "awaiting": [],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "pomeshchenie-dlya-biznesa-na-yuge",
       "title": "Коммерческая недвижимость на юге: что уточнить для конкретного бизнеса",
+      "url": "https://more-doveria.ru/blog/pomeshchenie-dlya-biznesa-na-yuge/",
       "date": "2027-01-01"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "gotovaya-kvartira-ili-stroyashchayasya",
       "title": "Готовая квартира или строящаяся новостройка на юге",
